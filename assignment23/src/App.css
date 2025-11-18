@@ -1,0 +1,158 @@
+:root{
+  --primary:#0e5d73;
+  --accent:#e67e22;
+  --muted:#666;
+  --bg:#f7f8fa;
+  --card-bg:#ffffff;
+}
+
+/* Reset */
+* { box-sizing: border-box; }
+html,body,#root { height: 100%; margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background: var(--bg); color: #222; }
+
+/* App layout */
+.app-root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* HEADER — full width and centered content */
+.header {
+  width: 100%;
+  background: var(--primary);
+  padding: 22px 32px;
+  color: white;
+  font-size: 26px;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;    /* center header text */
+}
+
+/* Footer */
+.footer {
+  margin-top: auto;
+  background: var(--primary);
+  color: white;
+  padding: 12px 18px;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* MAIN — center the content area and constrain width */
+.main-content {
+  display: flex;
+  justify-content: center;    /* center horizontally */
+       /* center vertically */
+  padding: 4px 16px;
+  flex: 1 1 auto;
+  
+  width: 100vw;
+  height: 50vh;
+}
+
+/* Card wrapper (controls width and look) */
+.card {
+  width: 100%;
+  max-width: 720px;        /* change if you want wider/narrower */
+  background: var(--card-bg);
+  border-radius: 10px;
+  padding: 28px;
+  box-shadow: 0 6px 18px rgba(25,25,25,0.06);
+  border: 1px solid rgba(0,0,0,0.04);
+  margin: 0 auto;          /* center horizontally */
+  height: 40rem;
+}
+
+/* inner content alignment */
+.center-card { margin: 0 auto; text-align: center; }
+
+/* Titles & muted text */
+.card-title { margin: 0 0 12px 0; font-size: 20px; color: #173847; }
+.muted { color: var(--muted); margin-bottom: 16px; }
+
+/* Buttons */
+.btn-row { margin-top: 16px; display:flex; justify-content:center; gap:12px; }
+.btn {
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+.btn.primary { background: var(--primary); color: white; }
+.btn.secondary { background: #f1f1f1; color: #333; }
+
+/* Link-styled button */
+.link-btn {
+  background: transparent;
+  border: none;
+  color: var(--primary);
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 6px;
+  margin-left: 8px;
+  font-weight: 600;
+}
+
+/* form-box (used by LoginForm and RegistrationForm components) */
+.form-box {
+  width: 100%;
+  text-align: left;
+}
+
+/* inputs inside form-box */
+.form-box input {
+  width: 100%;
+  padding: 10px 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #d6d6d6;
+  font-size: 14px;
+}
+
+/* submit buttons inside forms - full width but limited */
+.form-box button[type="submit"] {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  background: var(--primary);
+  color: white;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+/* error text */
+.error-text {
+  color: #d93025;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+/* profile card small adjustments */
+.profile-card {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 18px;
+  border-radius: 8px;
+  border: 1px solid #eee;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.03);
+  text-align: left;
+}
+
+/* responsive tweaks */
+@media (max-width: 900px) {
+  .header { padding: 18px 20px; font-size: 22px; }
+  .card { padding: 20px; max-width: 540px; }
+}
+
+@media (max-width: 480px) {
+  .header { padding: 14px 16px; font-size: 20px; }
+  .card { padding: 16px; border-radius: 8px; }
+  .form-box input { padding: 10px; }
+}
